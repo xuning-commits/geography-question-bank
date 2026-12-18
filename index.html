@@ -900,7 +900,7 @@ footer b{color:var(--gold)}
     <div class="landing-buttons">
       <button class="lbtn lbtn-ghost" onclick="showKnowledge()">📚 自然地理知识</button>
       <button class="lbtn lbtn-ghost" onclick="showHumanKnowledge()">🏙️ 人文地理知识</button>
-      <button class="lbtn lbtn-ghost" onclick="showChoiceApp()">📝 选择题题库</button>
+      <button class="lbtn lbtn-primary" onclick="showChoiceApp()">📝 选择题题库</button>
       <button class="lbtn lbtn-primary" onclick="showApp()">✏️ 大题题库</button>
     </div>
     <p class="landing-hint">选择一个入口开始</p>
@@ -1800,14 +1800,6 @@ render();
         </div>
         <div class="kh-go">→</div>
       </div>
-      <div class="kn-holo kh-human-card" onclick="knOpenHuman()">
-        <div class="kh-icon">🏙️</div>
-        <div>
-          <h3>人文地理 · 区位与发展之道</h3>
-          <p>人口·城镇 / 产业·区位 / 区域·资源三条主线，配「读题眼→译材料→调要素→分层答」答题链与真题印证。</p>
-        </div>
-        <div class="kh-go">→</div>
-      </div>
     </div>
 
     <!-- 要素详情视图 -->
@@ -1945,7 +1937,10 @@ const KNOW_DB = {"know": [{"id": "climate", "name": "气候", "icon": "🌤️",
     holoView.classList.remove('active');
     if(humanView) humanView.classList.remove('active');
     document.getElementById(which).classList.add('active');
+    var isHuman=(which==='kn-view-human');
     knBack.style.visibility = (which==='kn-view-main')?'hidden':'visible';
+    knBack.textContent = isHuman?'← 返回首页':'← 返回五球';
+    knBack.onclick = isHuman?function(){window.goHome()}:knGoMain;
     knowledge.scrollTop=0;
   }
   window.knGoMain=function(){showView('kn-view-main');knBack.onclick=knGoMain};
@@ -2094,7 +2089,6 @@ const KNOW_DB = {"know": [{"id": "climate", "name": "气候", "icon": "🌤️",
       +'<div class="hum-big-t">真题印证 <span>'+H.realQuestions.length+' 道人文真题</span></div>'
       +'<div class="hum-rqs">'+rqs+'</div>';
     showView('kn-view-human');
-    knBack.onclick=knGoMain;
   };
 
   window.bioTab=function(key){
